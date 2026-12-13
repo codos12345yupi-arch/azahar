@@ -19,17 +19,18 @@ RendererBase::RendererBase(Core::System& system_, Frontend::EmuWindow& window,
 
 RendererBase::~RendererBase() = default;
 
-u32 RendererBase::GetResolutionScaleFactor() {
+f32 RendererBase::GetResolutionScaleFactor() {
     const auto graphics_api = Settings::GetWorkingGraphicsAPI();
     if (graphics_api == Settings::GraphicsAPI::Software) {
         // Software renderer always render at native resolution
-        return 1;
+        return 1.0f;
     }
 
-    const u32 scale_factor = Settings::values.resolution_factor.GetValue();
-    return scale_factor != 0 ? scale_factor
-                             : render_window.GetFramebufferLayout().GetScalingRatio();
+    const f32 scale_factor = Settings::values.GetResolutionScaleFactor();
+    return scale_factor != 0.0f ? scale_factor
+                                : static_cast<f32>(render_window.GetFramebufferLayout().GetScalingRatio());
 }
+
 
 u8 RendererBase::GetSampleCount() const {
     return Settings::GetAntiAliasingSampleCount(Settings::values.antialiasing.GetValue());
