@@ -65,7 +65,7 @@ public:
     virtual void NotifySurfaceChanged(bool second) {}
 
     /// Returns the resolution scale factor relative to the native 3DS screen resolution
-    u32 GetResolutionScaleFactor();
+    f32 GetResolutionScaleFactor();
 
     /// Returns the MSAA sample count
     u8 GetSampleCount() const;
