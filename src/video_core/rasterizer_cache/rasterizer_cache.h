@@ -119,7 +119,7 @@ void RasterizerCache<T>::TickFrame() {
         UnregisterAll();
     }
 
-    const u32 scale_factor = renderer.GetResolutionScaleFactor();
+    const f32 scale_factor = renderer.GetResolutionScaleFactor();
     const u32 samples = renderer.GetSampleCount();
     const bool resolution_scale_changed = resolution_scale_factor != scale_factor;
     const bool sample_count_changed = sample_count != samples;
